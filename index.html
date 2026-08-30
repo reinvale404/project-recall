@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PROJECT: RECALL</title>
+
+   <style>
+    
+{
+      box-sizing: border-box;}
+
+    body {
+        background: #050607;
+        color: #b8ffcc;
+        font-family: "Courier New", monospace;
+        max-width: 750px;
+        margin: 0 auto;
+        min-height: 100vh;
+        padding: 90px 35px;
+        position: relative;
+        overflow-x: hidden;
+    }
+
+    /* Dark vignette around the screen /
+    body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 10;
+
+        background: radial-gradient(
+            ellipse at center,
+            transparent 45%,
+            rgba(0, 0, 0, 0.45) 75%,
+            rgba(0, 0, 0, 0.9) 100%
+        );
+    }
+
+    / Cracked glass */
+    body::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 11;
+
+        opacity: 0.35;
+
+        background:
+            linear-gradient(
+                113deg,
+                transparent 0%,
+                transparent 47%,
+                rgba(210, 255, 225, 0.25) 47.2%,
+                transparent 47.5%
+            ),
+            linear-gradient(
+                71deg,
+                transparent 0%,
+                transparent 63%,
+                rgba(210, 255, 225, 0.18) 63.2%,
+                transparent 63.5%
+            ),
+            linear-gradient(
+                158deg,
+                transparent 0%,
+                transparent 31%,
+                rgba(210, 255, 225, 0.2) 31.2%,
+                transparent 31.5%
+            ),
+            linear-gradient(
+                25deg,
+                transparent 0%,
+                transparent 78%,
+                rgba(210, 255, 225, 0.15) 78.2%,
+                transparent 78.5%
+            );
+    }
+
+    h1 {
+font-size: 40px;
+        letter-spacing: 7px;
+        margin-bottom: 5px;
+        text-shadow: 0 0 12px rgba(85, 255, 136, 0.7);
+    }
+
+    p {
+        letter-spacing: 2px;
+    }
+
+    label {
+        display: block;
+        margin-top: 50px;
+        margin-bottom: 12px;
+    }
+
+    input {
+        background: rgba(0, 0, 0, 0.7);
+        color: #b8ffcc;
+        border: 1px solid #55aa77;
+        padding: 13px;
+        width: 60%;
+        font-family: "Courier New", monospace;
+        outline: none;
+    }
+
+    input:focus {
+        border-color: #b8ffcc;
+        box-shadow: 0 0 12px rgba(85, 255, 136, 0.5);
+    }
+
+    button {
+        background: rgba(0, 0, 0, 0.7);
+        color: #b8ffcc;
+        border: 1px solid #55aa77;
+        padding: 13px 18px;
+        font-family: "Courier New", monospace;
+        cursor: pointer;
+        margin-left: 5px;
+    }
+
+    button:hover {
+        background: rgba(16, 34, 24, 0.9);
+        box-shadow: 0 0 14px rgba(85, 255, 136, 0.6);
+    }
+
+    #result {
+        margin-top: 40px;
+        padding: 22px;
+        border-left: 2px solid #55ff88;
+        min-height: 30px;
+        line-height: 1.9;
+        background: rgba(0, 10, 5, 0.35);
+    }
+
+    a {
+        color: #b8ffcc;
+        text-decoration: none;
+    }
+
+    a:hover {
+        text-shadow: 0 0 12px #55ff88;
+    }
+</style>
+</head>
+
+
+<body>
+    <h1>PROJECT: RECALL</h1>
+    <p>SYSTEM VERSION 1.0</p>
+
+    <label>ENTER SUBJECT NAME:</label>
+    <input type="text" id="name">
+
+    <button onclick="identify()">SUBMIT</button>
+
+    <p id="result"></p>
+
+<p id="memoryPrompt" style="display:none;">ENTER MEMORY 001:</p>
+<input type="text" id="memory1" style="display:none;">
+<button id="memoryButton" onclick="checkMemory()" style="display:none;">SUBMIT MEMORY</button>
+
+<p id="memoryPrompt2" style="display:none;">ENTER MEMORY 002:</p>
+<input type="text" id="memory2" style="display:none;">
+<button id="memoryButton2" onclick="checkMemory2()" style="display:none;">SUBMIT MEMORY 002</button>
+
+<p id="memoryPrompt3" style="display:none;">ENTER MEMORY 003:</p>
+<input type="text" id="memory3" style="display:none;">
+<button id="memoryButton3" onclick="checkMemory3()" style="display:none;">SUBMIT MEMORY 003</button>
+
+<p id="memoryPrompt4" style="display:none;">ENTER MEMORY 004:</p>
+<input type="text" id="memory4" style="display:none;">
+<button id="memoryButton4" onclick="checkMemory4()" style="display:none;">SUBMIT MEMORY 004</button>
+
+<script>
+
+  function identify() {
+    let name = document.getElementById("name").value;
+
+    if (name.toLowerCase() == "rein") {
+        document.getElementById("result").innerText =
+            "SUBJECT IDENTIFIED: REIN";
+
+        document.getElementById("memoryPrompt").style.display = "block";
+        document.getElementById("memory1").style.display = "block";
+        document.getElementById("memoryButton").style.display = "block";
+
+    } else {
+        document.getElementById("result").innerText =
+            "ACCESS DENIED";
+    }
+}
+
+function checkMemory() {
+    let memory = document.getElementById("memory1").value;
+
+    if (memory.toLowerCase() == "the beach") {
+    document.getElementById("result").innerText =
+        "MEMORY 001: VERIFIED";
+
+    document.getElementById("memoryPrompt2").style.display = "block";
+    document.getElementById("memory2").style.display = "block";
+    document.getElementById("memoryButton2").style.display = "block";
+
+    } else {
+        document.getElementById("result").innerText =
+            "MEMORY 001: REJECTED";
+    }
+}
+
+function checkMemory2() {
+    let memory = document.getElementById("memory2").value;
+
+    if (memory.toLowerCase() == "a field of daisies") {
+    document.getElementById("result").innerText =
+        "MEMORY 002: VERIFIED";
+
+    document.getElementById("memoryPrompt3").style.display = "block";
+    document.getElementById("memory3").style.display = "block";
+    document.getElementById("memoryButton3").style.display = "block";
+
+    } else {
+        document.getElementById("result").innerText =
+            "MEMORY 002: REJECTED";
+    }
+}
+
+function checkMemory3() {
+    let memory = document.getElementById("memory3").value;
+
+   if (memory.toLowerCase() == "swimming in a coral reef") {
+    document.getElementById("result").innerText =
+        "MEMORY 003: VERIFIED";
+
+    document.getElementById("memoryPrompt4").style.display = "block";
+    document.getElementById("memory4").style.display = "block";
+    document.getElementById("memoryButton4").style.display = "block";
+
+    } else {
+        document.getElementById("result").innerText =
+            "MEMORY 003: REJECTED";
+    }
+}
+
+function checkMemory4() {
+    let memory = document.getElementById("memory4").value;
+
+    if (memory.toLowerCase() == "watching fireworks") {
+        document.getElementById("result").innerHTML =
+            "MEMORY 004: VERIFIED<br><br>" +
+            "RECONSTRUCTION SUCCESSFUL.<br>" +
+            "FILE RECOVERED.<br><br>" +
+            '<a href="https://drive.google.com/drive/folders/1TO5wmIazQiJvqmgLrsBHPF2_fJdRU-2M" target="_blank">[ OPEN RECOVERED FILE ]</a>';
+    } else {
+        document.getElementById("result").innerText =
+            "MEMORY 004: REJECTED";
+    }
+}
+
+    </script>
+</body>
+</html>
